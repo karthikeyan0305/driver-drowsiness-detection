@@ -1,0 +1,11 @@
+# Local CPU run used tensorflow-cpu 2.17.1 + keras 3.5.0 (pinned for compatibility).
+# On Google Colab, TensorFlow is pre-installed; the notebook only adds gdown/scikit-learn.
+tensorflow>=2.16,<2.20
+keras>=3.5,<3.6
+numpy
+pandas
+matplotlib
+scikit-learn
+Pillow
+streamlit
+gdown
