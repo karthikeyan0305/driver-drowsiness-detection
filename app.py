@@ -1,8 +1,3 @@
-"""Streamlit deployment app.
-
-Run locally:   streamlit run app.py
-Upload an eye or mouth image -> predicted class + fatigue level + advice.
-"""
 import streamlit as st
 from PIL import Image
 
@@ -24,12 +19,10 @@ choice = st.selectbox("Choose model", available,
                       index=available.index("mobilenetv2.keras")
                       if "mobilenetv2.keras" in available else 0)
 
-
 @st.cache_resource
 def get_model(name):
     model, _ = load_model(MODELS_DIR / name)
     return model
-
 
 uploaded = st.file_uploader("Upload image", type=["jpg", "jpeg", "png"])
 if uploaded is not None:
