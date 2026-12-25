@@ -1,0 +1,67 @@
+{
+  "accuracy": 0.6298850574712643,
+  "macro_precision": 0.6423640509378765,
+  "macro_recall": 0.63037291879035,
+  "macro_f1": 0.6247725338518446,
+  "per_class": {
+    "Closed": {
+      "precision": 0.5833333333333334,
+      "recall": 0.6422018348623854,
+      "f1-score": 0.611353711790393,
+      "support": 109.0
+    },
+    "Open": {
+      "precision": 0.6153846153846154,
+      "recall": 0.5137614678899083,
+      "f1-score": 0.56,
+      "support": 109.0
+    },
+    "no_yawn": {
+      "precision": 0.610738255033557,
+      "recall": 0.8425925925925926,
+      "f1-score": 0.708171206225681,
+      "support": 108.0
+    },
+    "yawn": {
+      "precision": 0.76,
+      "recall": 0.5229357798165137,
+      "f1-score": 0.6195652173913043,
+      "support": 109.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      70,
+      35,
+      3,
+      1
+    ],
+    [
+      50,
+      56,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      91,
+      17
+    ],
+    [
+      0,
+      0,
+      52,
+      57
+    ]
+  ],
+  "model": "custom_cnn",
+  "model_file": "/home/hatch/workspace/driver-drowsiness-detection/models/custom_cnn.keras",
+  "epochs_requested": 10,
+  "epochs_run": 5,
+  "training_seconds": 596.1,
+  "best_val_accuracy": 0.6413792967796326,
+  "generalization_gap_val_minus_test": 0.011494239308368237,
+  "trainable_params": 258564,
+  "total_params": 259268
+}

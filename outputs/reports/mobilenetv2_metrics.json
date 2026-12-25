@@ -1,0 +1,67 @@
+{
+  "accuracy": 0.9126436781609195,
+  "macro_precision": 0.9156264251230519,
+  "macro_recall": 0.9126104315324499,
+  "macro_f1": 0.9120965812495213,
+  "per_class": {
+    "Closed": {
+      "precision": 0.990909090909091,
+      "recall": 1.0,
+      "f1-score": 0.9954337899543378,
+      "support": 109.0
+    },
+    "Open": {
+      "precision": 1.0,
+      "recall": 0.9908256880733946,
+      "f1-score": 0.9953917050691244,
+      "support": 109.0
+    },
+    "no_yawn": {
+      "precision": 0.7886178861788617,
+      "recall": 0.8981481481481481,
+      "f1-score": 0.8398268398268398,
+      "support": 108.0
+    },
+    "yawn": {
+      "precision": 0.8829787234042553,
+      "recall": 0.7614678899082569,
+      "f1-score": 0.8177339901477833,
+      "support": 109.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      109,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      108,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      97,
+      11
+    ],
+    [
+      0,
+      0,
+      26,
+      83
+    ]
+  ],
+  "model": "mobilenetv2",
+  "model_file": "/home/hatch/workspace/driver-drowsiness-detection/models/mobilenetv2.keras",
+  "epochs_requested": 8,
+  "epochs_run": 8,
+  "training_seconds": 394.0,
+  "best_val_accuracy": 0.8988505601882935,
+  "generalization_gap_val_minus_test": -0.013793117972626057,
+  "trainable_params": 164484,
+  "total_params": 2422468
+}

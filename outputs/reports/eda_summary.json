@@ -1,0 +1,16 @@
+{
+  "total_images": 2900,
+  "class_counts": {
+    "Closed": 726,
+    "Open": 726,
+    "no_yawn": 725,
+    "yawn": 723
+  },
+  "sampled_for_size_stats": 290,
+  "width_min": 60,
+  "width_max": 1504,
+  "height_min": 57,
+  "height_max": 1505,
+  "mean_brightness_0_255": 106.61,
+  "most_common_size": "(640, 480)"
+}

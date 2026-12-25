@@ -1,0 +1,123 @@
+Dataset root: /home/hatch/workspace/driver-drowsiness-detection/data/raw/extracted/train  synthetic=False
+train {'Closed': 506, 'Open': 506, 'no_yawn': 506, 'yawn': 506}
+val {'Closed': 109, 'Open': 109, 'no_yawn': 109, 'yawn': 108}
+test {'Closed': 109, 'Open': 109, 'no_yawn': 108, 'yawn': 109}
+EDA: {
+  "total_images": 2900,
+  "class_counts": {
+    "Closed": 726,
+    "Open": 726,
+    "no_yawn": 725,
+    "yawn": 723
+  },
+  "sampled_for_size_stats": 290,
+  "width_min": 60,
+  "width_max": 1504,
+  "height_min": 57,
+  "height_max": 1505,
+  "mean_brightness_0_255": 106.61,
+  "most_common_size": "(640, 480)"
+}
+
+===== Training custom_cnn (max 10 epochs) =====
+Model: "custom_cnn"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ input_layer_1 (InputLayer)      │ (None, 224, 224, 3)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d (Conv2D)                 │ (None, 224, 224, 32)   │           896 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization             │ (None, 224, 224, 32)   │           128 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d (MaxPooling2D)    │ (None, 112, 112, 32)   │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_1 (Conv2D)               │ (None, 112, 112, 64)   │        18,496 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_1           │ (None, 112, 112, 64)   │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_1 (MaxPooling2D)  │ (None, 56, 56, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_2 (Conv2D)               │ (None, 56, 56, 128)    │        73,856 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_2           │ (None, 56, 56, 128)    │           512 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_2 (MaxPooling2D)  │ (None, 28, 28, 128)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_3 (Conv2D)               │ (None, 28, 28, 128)    │       147,584 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_3           │ (None, 28, 28, 128)    │           512 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ global_average_pooling2d        │ (None, 128)            │             0 │
+│ (GlobalAveragePooling2D)        │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 128)            │        16,512 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 128)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 4)              │           516 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 259,268 (1012.77 KB)
+ Trainable params: 258,564 (1010.02 KB)
+ Non-trainable params: 704 (2.75 KB)
+Epoch 1/10
+64/64 - 123s - 2s/step - accuracy: 0.5247 - loss: 0.8559 - val_accuracy: 0.5218 - val_loss: 0.8341 - learning_rate: 0.0010
+Epoch 2/10
+64/64 - 118s - 2s/step - accuracy: 0.5711 - loss: 0.7183 - val_accuracy: 0.6414 - val_loss: 0.6471 - learning_rate: 0.0010
+Epoch 3/10
+64/64 - 119s - 2s/step - accuracy: 0.5771 - loss: 0.7094 - val_accuracy: 0.5172 - val_loss: 0.9434 - learning_rate: 0.0010
+Epoch 4/10
+64/64 - 117s - 2s/step - accuracy: 0.6230 - loss: 0.6773 - val_accuracy: 0.5609 - val_loss: 1.3076 - learning_rate: 0.0010
+Epoch 5/10
+64/64 - 118s - 2s/step - accuracy: 0.6304 - loss: 0.6499 - val_accuracy: 0.6000 - val_loss: 0.7211 - learning_rate: 5.0000e-04
+custom_cnn: test accuracy=0.6299 macro-F1=0.6248 time=596.1s
+
+===== Training mobilenetv2 (max 8 epochs) =====
+Model: "mobilenetv2"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ input_layer_3 (InputLayer)      │ (None, 224, 224, 3)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ to_mobilenet_range (Rescaling)  │ (None, 224, 224, 3)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ mobilenetv2_1.00_224            │ (None, 7, 7, 1280)     │     2,257,984 │
+│ (Functional)                    │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ global_average_pooling2d_1      │ (None, 1280)           │             0 │
+│ (GlobalAveragePooling2D)        │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_2 (Dense)                 │ (None, 128)            │       163,968 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_1 (Dropout)             │ (None, 128)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_3 (Dense)                 │ (None, 4)              │           516 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 2,422,468 (9.24 MB)
+ Trainable params: 164,484 (642.52 KB)
+ Non-trainable params: 2,257,984 (8.61 MB)
+Epoch 1/8
+64/64 - 51s - 796ms/step - accuracy: 0.7663 - loss: 0.4733 - val_accuracy: 0.8253 - val_loss: 0.3329 - learning_rate: 0.0010
+Epoch 2/8
+64/64 - 45s - 706ms/step - accuracy: 0.8483 - loss: 0.2923 - val_accuracy: 0.8575 - val_loss: 0.2662 - learning_rate: 0.0010
+Epoch 3/8
+64/64 - 79s - 1s/step - accuracy: 0.8656 - loss: 0.2586 - val_accuracy: 0.8322 - val_loss: 0.3162 - learning_rate: 0.0010
+Epoch 4/8
+64/64 - 43s - 667ms/step - accuracy: 0.8928 - loss: 0.2380 - val_accuracy: 0.8506 - val_loss: 0.2796 - learning_rate: 0.0010
+Epoch 5/8
+64/64 - 43s - 665ms/step - accuracy: 0.8953 - loss: 0.2209 - val_accuracy: 0.8598 - val_loss: 0.2543 - learning_rate: 5.0000e-04
+Epoch 6/8
+64/64 - 43s - 679ms/step - accuracy: 0.9051 - loss: 0.2057 - val_accuracy: 0.8989 - val_loss: 0.2351 - learning_rate: 5.0000e-04
+Epoch 7/8
+64/64 - 45s - 698ms/step - accuracy: 0.9180 - loss: 0.1880 - val_accuracy: 0.8966 - val_loss: 0.2246 - learning_rate: 5.0000e-04
+Epoch 8/8
+64/64 - 45s - 710ms/step - accuracy: 0.9160 - loss: 0.1851 - val_accuracy: 0.8483 - val_loss: 0.3111 - learning_rate: 5.0000e-04
+mobilenetv2: test accuracy=0.9126 macro-F1=0.9121 time=394.0s
+
+Best model: mobilenetv2
+Fatigue transitions: [{'interval': 7, 'frame': 70, 'from': 'Alert', 'to': 'Mild Fatigue'}, {'interval': 8, 'frame': 80, 'from': 'Mild Fatigue', 'to': 'Alert'}, {'interval': 10, 'frame': 100, 'from': 'Alert', 'to': 'Mild Fatigue'}, {'interval': 11, 'frame': 110, 'from': 'Mild Fatigue', 'to': 'Alert'}, {'interval': 12, 'frame': 120, 'from': 'Alert', 'to': 'Severe Fatigue'}]
+Saved reports to /home/hatch/workspace/driver-drowsiness-detection/outputs/reports
