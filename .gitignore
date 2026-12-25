@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+data/raw/archive.zip
+data/raw/extracted/
+data/synthetic/
+*.pyc
